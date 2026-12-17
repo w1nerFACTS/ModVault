@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self' https://sggbvycsbzwjjpdqxnty.supabase.co">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0f">
+<title>ModVault — моды и плагины для игр</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="wrap top">
+<button class="logo" data-act="home" aria-label="ModVault, главная"><svg viewBox="0 0 40 40" width="38" fill="currentColor"><path d="M20 1 37 10.6 20 20 3 10.6ZM3 14l15 8.5V39L3 30.4ZM37 14v16.4L22 39V22.5Z"/><path fill="#15191c" d="m11 10.5 9-5 9 5-9 5z"/></svg>ModVault</button>
+<nav><button data-act="home" class="active" id="navHome"><i data-icon="compass"></i>Каталог</button><button data-act="fav" id="navFav"><i data-icon="heart"></i>Избранное</button><button data-act="orders" id="navOrders"><i data-icon="box"></i>Мои покупки</button></nav>
+<div class="account"><select id="currency" aria-label="Валюта цен"><option>UAH</option><option>RUB</option><option>EUR</option><option>GBP</option><option>USD</option></select><button data-act="cart" class="cart" aria-label="Корзина"><i data-icon="cart"></i><span>Корзина</span><b id="cartCount" hidden></b></button><button class="login" data-act="profile" id="profile"></button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1 id="heading">Моды и плагины</h1><span id="count"></span></div>
+<div class="shop">
+<aside id="aside"></aside>
+<section class="catalog">
+<div class="toolbar">
+
+<button class="filterOpen" data-act="filters"><i data-icon="filter"></i>Фильтры</button>
+<label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Поиск по каталогу" placeholder="Найти мод или плагин…"><kbd>/</kbd></label>
+<label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="Сортировка"><option>По популярности</option><option>Сначала новые</option><option>Сначала дешевле</option><option>Сначала дороже</option><option>По рейтингу</option></select><i data-icon="down"></i></label><div class="view"><button data-act="list" title="Список" aria-label="Список"><i data-icon="list"></i></button><button data-act="grid" title="Сетка" aria-label="Сетка"><i data-icon="grid"></i></button></div>
+</div>
+<div id="chips"></div><div id="grid"></div>
+</section>
+</div>
+<footer><b>ModVault</b><span>Демонстрационная витрина · Без реальных платежей</span><button data-act="help">Помощь</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+<script src="./app.js"></script>
+</body>
+</html>
