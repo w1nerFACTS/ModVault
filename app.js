@@ -202,14 +202,32 @@ async function marketBuy(){
   pendingPurchase={p_request:crypto.randomUUID(),p_ids:ids,ids};
  }
  const {p_request,p_ids}=pendingPurchase;
- const receipt=await marketApi('buy',{p_request,p_ids});
+ let result;
+ try{
+  result=await marketApi('buy',{p_request,p_ids});
+ }catch(error){
+  const reasons={
+   insufficient_ether:'Недостаточно эфиров. Проверь баланс и стоимость корзины.',
+   product_unavailable:'Товар уже куплен или недоступен. Проверь раздел «Мои покупки».',
+   invalid_order:'В одном заказе может быть от 1 до 50 товаров.',
+  };
+  const hint=reasons[error.message]||(error.code===401||error.code===403
+   ?'Сессия входа закончилась. Войди снова и повтори оформление.'
+   :'Не удалось подтвердить заказ. Повтори оформление или проверь «Мои покупки».');
+  dialog('Заказ не подтверждён','<p>'+hint+'</p><button class="primary" data-act="cart">Вернуться в корзину</button>');
+  return;
+ }
+ const receipt=Array.isArray(result)?result[0]:result;
+ const delta=Number(receipt?.ether_delta_milli);
  pendingPurchase=null;
  for(const id of ids){orders.add(id);cart.delete(id)}
- await persistMarket();
- await marketSession();
+ if(Number.isFinite(delta))market.etherMilli+=delta;
  render();
- dialog('Заказ оформлен','<p>Списано '+ethers(-Number(receipt.ether_delta_milli))+' · баланс '+ethers(market.etherMilli)+'</p>'
+ dialog('Заказ оформлен',(Number.isFinite(delta)?'<p>Списано '+ethers(-delta)+'.</p>':'')
+  +'<p>Товары доступны в разделе «Мои покупки».</p>'
   +'<button class="primary" data-act="orders">Мои покупки</button>');
+ const [wallet]=await Promise.allSettled([marketApi('wallet'),persistMarket()]);
+ if(wallet.status==='fulfilled')market.etherMilli=Number(wallet.value[0]?.ether_milli||0);
 }
 
 "use strict";
